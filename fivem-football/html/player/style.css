@@ -1,0 +1,210 @@
+:root {
+  --hud-bg: rgba(15, 23, 42, 0.75);
+  --hud-border: rgba(148, 163, 184, 0.3);
+  --accent: #38bdf8;
+  --text: #f8fafc;
+  --muted: rgba(248, 250, 252, 0.6);
+  --danger: #f87171;
+}
+
+.player-ui {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.player-ui.hidden {
+  opacity: 0;
+}
+
+.player-card {
+  width: min(420px, 90vw);
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 18px;
+  border: 1px solid var(--hud-border);
+  color: var(--text);
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  display: none;
+  pointer-events: auto;
+}
+
+.player-hud {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  min-width: 240px;
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+  border-radius: 16px;
+  color: var(--text);
+  padding: 16px;
+  display: none;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+}
+
+.player-card.active,
+.player-hud.active {
+  display: block;
+}
+
+.player-card header h2 {
+  margin: 0;
+}
+
+.player-card header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.ready-section {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+  justify-items: center;
+}
+
+.timer {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.selection {
+  display: grid;
+  gap: 16px;
+}
+
+.pill-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.pill-group button {
+  border-radius: 999px;
+  border: 1px solid var(--hud-border);
+  background: transparent;
+  color: var(--text);
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.pill-group button.active {
+  background: var(--accent);
+  color: #0f172a;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+input {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--hud-border);
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--text);
+}
+
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hud-meta {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.hud-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: rgba(148, 163, 184, 0.2);
+  color: var(--text);
+}
+
+button.primary {
+  background: #4ade80;
+  color: #052e16;
+}
+
+button.danger {
+  background: var(--danger);
+  color: #450a0a;
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid var(--hud-border);
+}
+
+.summary {
+  margin: 16px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  display: grid;
+  gap: 8px;
+  z-index: 10;
+}
+
+.toast {
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text);
+  border: 1px solid var(--hud-border);
+  padding: 10px 14px;
+  border-radius: 12px;
+  animation: toastIn 0.2s ease;
+}
+
+.toast--success {
+  border-color: #22c55e;
+}
+
+.toast--danger {
+  border-color: #ef4444;
+}
+
+.toast.hide {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.2s ease;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

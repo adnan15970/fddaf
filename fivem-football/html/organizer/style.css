@@ -1,0 +1,271 @@
+:root {
+  --bg: rgba(12, 14, 20, 0.85);
+  --card: rgba(255, 255, 255, 0.06);
+  --text: #f8fafc;
+  --muted: rgba(248, 250, 252, 0.6);
+  --accent: #38bdf8;
+  --success: #4ade80;
+  --danger: #f87171;
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.ui-root {
+  position: relative;
+  z-index: 1;
+}
+
+.organizer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  backdrop-filter: blur(18px);
+  background: rgba(2, 6, 23, 0.55);
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.organizer.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.panel {
+  width: min(1100px, 95vw);
+  max-height: 90vh;
+  background: var(--bg);
+  border-radius: 22px;
+  padding: 28px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.98);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.panel__header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.panel__header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card .value {
+  font-size: 1.4rem;
+  margin-top: 8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+
+.tab {
+  background: var(--card);
+  border: 1px solid transparent;
+  padding: 10px 18px;
+  border-radius: 12px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border 0.2s ease, transform 0.2s ease;
+}
+
+.tab.active {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.stepper {
+  display: grid;
+  gap: 18px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 16px;
+  align-items: start;
+  background: rgba(15, 23, 42, 0.35);
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.step span {
+  height: 36px;
+  width: 36px;
+  border-radius: 12px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+input,
+select {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-picker {
+  display: grid;
+  gap: 12px;
+}
+
+.player-list,
+.dropzone,
+.ready-list,
+.timeline {
+  min-height: 100px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.4);
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.player-chip {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 6px 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.player-chip.selected {
+  border-color: var(--success);
+  background: rgba(74, 222, 128, 0.2);
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.actions,
+.footer-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.live-card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.controls {
+  display: grid;
+  gap: 8px;
+}
+
+button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: rgba(148, 163, 184, 0.2);
+  color: var(--text);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: rgba(148, 163, 184, 0.35);
+}
+
+button.primary {
+  background: var(--success);
+  color: #052e16;
+}
+
+button.danger {
+  background: var(--danger);
+  color: #450a0a;
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
