@@ -4,7 +4,7 @@ local Proxy = module('vrp', 'lib/Proxy')
 vRP = Proxy.getInterface('vRP')
 
 SoccerBridge = {}
-SoccerBridgeInterface = Tunnel.getInterface('SoccerEvent')
+SoccerBridgeInterface = Tunnel.getInterface('SoccerEvent', GetCurrentResourceName())
 SoccerBridgeTunnel = Tunnel.bindInterface('SoccerEvent', SoccerBridge)
 
 function SoccerBridge.getUserId(source)
