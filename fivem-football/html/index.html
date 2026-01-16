@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soccer Event UI</title>
+    <link rel="stylesheet" href="organizer/style.css" />
+    <link rel="stylesheet" href="player/style.css" />
+  </head>
+  <body>
+    <div id="organizer-root" class="ui-root"></div>
+    <div id="player-root" class="ui-root"></div>
+
+    <script src="shared/store.js"></script>
+    <script src="shared/toast.js"></script>
+    <script type="module" src="organizer/app.js"></script>
+    <script type="module" src="player/app.js"></script>
+    <script>
+      const loadSection = async (path, targetId) => {
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        const response = await fetch(path);
+        target.innerHTML = await response.text();
+      };
+
+      loadSection('organizer/index.html', 'organizer-root');
+      loadSection('player/index.html', 'player-root');
+    </script>
+  </body>
+</html>

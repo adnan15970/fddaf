@@ -1,0 +1,138 @@
+<div class="organizer hidden" data-view="organizer">
+  <div class="panel">
+    <header class="panel__header">
+      <div>
+        <h1>Soccer Event</h1>
+        <p>Organizer Control Center</p>
+      </div>
+      <button class="ghost" data-action="close-organizer">Close</button>
+    </header>
+
+    <section class="dashboard">
+      <div class="card">
+        <h3>Match State</h3>
+        <p class="value" data-bind="matchState">IDLE</p>
+      </div>
+      <div class="card">
+        <h3>Stadium</h3>
+        <p class="value" data-bind="stadiumName">—</p>
+      </div>
+      <div class="card">
+        <h3>Score</h3>
+        <p class="value" data-bind="scoreLine">0 - 0</p>
+      </div>
+    </section>
+
+    <section class="tabs">
+      <button class="tab active" data-tab="wizard">Create Match</button>
+      <button class="tab" data-tab="live">Live Control</button>
+    </section>
+
+    <section class="tab-panel active" data-panel="wizard">
+      <div class="stepper">
+        <div class="step">
+          <span>1</span>
+          <div>
+            <h4>Stadium</h4>
+            <select data-field="stadium">
+              <option value="">Select stadium</option>
+            </select>
+          </div>
+        </div>
+        <div class="step">
+          <span>2</span>
+          <div>
+            <h4>Settings</h4>
+            <div class="grid">
+              <label>
+                Duration (min)
+                <input type="number" min="1" max="90" data-field="duration" />
+              </label>
+              <label>
+                Goal Limit
+                <input type="number" min="1" max="20" data-field="goalLimit" />
+              </label>
+              <label>
+                Max Players
+                <input type="number" min="2" max="22" data-field="maxPlayers" />
+              </label>
+              <label class="toggle">
+                <input type="checkbox" data-field="goldenGoal" />
+                Golden Goal
+              </label>
+              <label class="toggle">
+                <input type="checkbox" data-field="kitLocked" />
+                Lock Kits at Start
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <span>3</span>
+          <div>
+            <h4>Players</h4>
+            <div class="player-picker">
+              <input type="text" placeholder="Search player" data-field="playerSearch" />
+              <div class="player-list" data-bind="playerList"></div>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <span>4</span>
+          <div>
+            <h4>Team Assignment</h4>
+            <div class="teams">
+              <div class="team" data-team="A">
+                <h5>Team A</h5>
+                <div class="dropzone" data-bind="teamA"></div>
+              </div>
+              <div class="team" data-team="B">
+                <h5>Team B</h5>
+                <div class="dropzone" data-bind="teamB"></div>
+              </div>
+            </div>
+            <div class="actions">
+              <button data-action="shuffle">Shuffle Teams</button>
+              <button data-action="swap">Swap Selected</button>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <span>5</span>
+          <div>
+            <h4>Ready Check</h4>
+            <p>Start ready check to lock players in.</p>
+            <button class="primary" data-action="start-ready">Start Ready Check</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-actions">
+        <button class="primary" data-action="create-match">Create Match</button>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="live">
+      <div class="live-grid">
+        <div class="live-card">
+          <h4>Ready Status</h4>
+          <div class="ready-list" data-bind="readyList"></div>
+        </div>
+        <div class="live-card">
+          <h4>Controls</h4>
+          <div class="controls">
+            <button class="primary" data-action="start-match">Start Match</button>
+            <button data-action="pause-match">Pause</button>
+            <button data-action="resume-match">Resume</button>
+            <button data-action="reset-ball">Reset Ball</button>
+            <button data-action="end-match" class="danger">End Match</button>
+          </div>
+        </div>
+        <div class="live-card">
+          <h4>Timeline</h4>
+          <div class="timeline" data-bind="timeline"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

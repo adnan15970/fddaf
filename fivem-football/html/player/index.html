@@ -1,0 +1,60 @@
+<div class="player-ui hidden" data-view="player">
+  <div class="player-card" data-screen="pre">
+    <header>
+      <h2>Match Ready</h2>
+      <p data-bind="matchInfo">Waiting for match info...</p>
+    </header>
+
+    <section class="ready-section">
+      <div class="timer" data-bind="readyTimer">00:30</div>
+      <button class="primary" data-action="player-ready">I'm Ready</button>
+    </section>
+
+    <section class="selection">
+      <div>
+        <h4>Role</h4>
+        <div class="pill-group" data-field="role">
+          <button data-value="GK">GK</button>
+          <button data-value="DEF">DEF</button>
+          <button data-value="MID">MID</button>
+          <button data-value="ATT">ATT</button>
+        </div>
+      </div>
+      <div>
+        <h4>Kit</h4>
+        <div class="pill-group" data-field="kit">
+          <button data-value="home">Home</button>
+          <button data-value="away">Away</button>
+        </div>
+        <label>
+          Jersey Number
+          <input type="number" min="0" max="99" data-field="number" />
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <div class="player-hud" data-screen="hud">
+    <div class="hud-top">
+      <div class="hud-score" data-bind="hudScore">0 - 0</div>
+      <div class="hud-time" data-bind="hudTime">06:00</div>
+    </div>
+    <div class="hud-meta">
+      <span data-bind="hudStadium">Stadium</span>
+      <span data-bind="hudEvent">No events</span>
+    </div>
+    <div class="hud-actions">
+      <button data-action="request-sub">Request Sub</button>
+      <button class="danger" data-action="leave-match">Leave Match</button>
+    </div>
+  </div>
+
+  <div class="player-card" data-screen="post">
+    <header>
+      <h2>Match Summary</h2>
+      <p data-bind="postScore">Final Score: 0 - 0</p>
+    </header>
+    <div class="summary" data-bind="postTimeline"></div>
+    <button class="ghost" data-action="close-player">Close</button>
+  </div>
+</div>
